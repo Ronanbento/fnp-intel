@@ -1,0 +1,8 @@
+{
+  "projects": {
+    "default": "fnp-intel-dev",
+    "y": "fnp-intel-monitor"
+  },
+  "targets": {},
+  "etags": {}
+}

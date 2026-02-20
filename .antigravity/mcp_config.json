@@ -1,0 +1,57 @@
+{
+    "$schema": "https://modelcontextprotocol.io/schema/mcp-config.json",
+    "version": "1.0",
+    "mcpServers": {
+        "senado-br": {
+            "command": "npx",
+            "args": [
+                "-y",
+                "@sidneybissoli/senado-br-mcp"
+            ],
+            "metadata": {
+                "name": "Senado Federal Brasil",
+                "description": "Acesso aos Dados Abertos do Senado Federal via MCP",
+                "version": "1.0.0",
+                "author": "Sidney Bissoli",
+                "source": "https://github.com/sidneybissoli/senado-br-mcp",
+                "capabilities": [
+                    "proposicoes",
+                    "senadores",
+                    "votacoes",
+                    "tramitacao",
+                    "sessoes",
+                    "comissoes"
+                ],
+                "rateLimit": {
+                    "maxRequestsPerSecond": 10,
+                    "retryOnLimit": true,
+                    "backoffMultiplier": 2
+                }
+            },
+            "env": {
+                "NODE_ENV": "production",
+                "LOG_LEVEL": "info",
+                "CACHE_ENABLED": "true"
+            }
+        }
+    },
+    "globalSettings": {
+        "timeout": 30000,
+        "retries": 3,
+        "cache": {
+            "enabled": true,
+            "ttl": 3600,
+            "maxSize": "100MB"
+        },
+        "logging": {
+            "level": "info",
+            "file": "logs/mcp_server.log"
+        }
+    },
+    "notes": [
+        "Este arquivo configura o servidor MCP do Senado Federal",
+        "Para ativar: Copie para o diretório de configuração do Antigravity",
+        "Windows: %APPDATA%\\Code\\User\\globalStorage\\google.antigravity\\",
+        "Consulte docs/MCP_SETUP.md para instruções detalhadas"
+    ]
+}
